@@ -1,7 +1,7 @@
 // build.js — zero-dependency static multilingual generator
 import { readFileSync, writeFileSync, mkdirSync, cpSync, readdirSync, existsSync, rmSync } from 'node:fs';
 import { dirname, join } from 'node:path';
-import { LANGS, outputPath, switchHref, canonical, rewriteLinks, SITE, BASE, IS_PREVIEW } from './lib/urls.mjs';
+import { LANGS, outputPath, switchHref, canonical, rewriteLinks, cleanLinks, SITE, BASE, IS_PREVIEW } from './lib/urls.mjs';
 import { applyBasePath } from './lib/basepath.mjs';
 import { unwrapLang } from './lib/spans.mjs';
 import { parseMeta, applyHead } from './lib/head.mjs';
@@ -146,6 +146,7 @@ function main() {
       let html = unwrapLang(withNav, code);
       html = applyLangAttrs(html, code);     // NEW
       html = rewriteLinks(html, code);
+      html = cleanLinks(html);
       html = html.replace('<!--LANG-SWITCH-->', langSwitch(relPath, code));
       html = applyHead(html, { lang: code, relPath, meta });
       // set html.js before first paint so JS-only controls don't pop in late
@@ -166,6 +167,7 @@ function main() {
       assert(!/data-(alt|aria-label)-en=/.test(html), `${relPath} [${code}]: leftover data-*-en override attr`);
       assert(!/data-lang|data-title-|data-desc-|data-og-image/.test(html), `${relPath} [${code}]: leftover data-* attr`);
       assert(html.includes(`rel="canonical" href="${canonical(relPath, code)}"`), `${relPath} [${code}]: bad/missing canonical`);
+      assert(!/href="(https:\/\/medu\.game)?\/(?!assets\/)[^"]*\.html[#?"]/.test(html), `${relPath} [${code}]: internal link still ends in .html`);
       assert((html.match(/rel="alternate" hreflang=/g) || []).length === 3, `${relPath} [${code}]: expected 3 hreflang links`);
 
       html = applyBasePath(html, BASE);

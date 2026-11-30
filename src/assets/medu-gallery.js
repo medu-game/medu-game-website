@@ -290,10 +290,10 @@
   var root = me ? me.replace(/\/assets\/medu-gallery\.js.*$/, "") : location.origin;
   var en = document.documentElement.lang === "en";
   var PAGES = {
-    home: "", pricing: "pricing.html", demo: "demo.html", team: "team.html",
-    privacy: "privacy.html", terms: "terms.html",
-    "module-resuscitation-aed": "modules/reanimatie-aed.html", "module-abcde": "modules/abcde.html",
-    "module-ecg": "modules/ecg.html", "module-als": "modules/als.html"
+    home: "", pricing: "pricing", demo: "demo", team: "team",
+    privacy: "privacy", terms: "terms",
+    "module-resuscitation-aed": "modules/reanimatie-aed", "module-abcde": "modules/abcde",
+    "module-ecg": "modules/ecg", "module-als": "modules/als"
   };
   function pageUrl(key, lang) {
     return root + "/" + ((lang || (en ? "en" : "nl")) === "en" ? "en/" : "") + PAGES[key];

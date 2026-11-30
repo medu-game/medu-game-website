@@ -19,11 +19,11 @@ test('full build produces single-language pages with SEO', () => {
   // agent-readable files
   const llms = readFileSync('dist/llms.txt', 'utf8');
   assert.match(llms, /^# Medu\.game\n\n> /);
-  assert.match(llms, /\(https:\/\/medu\.game\/en\/modules\/abcde\.html\)/);
+  assert.match(llms, /\(https:\/\/medu\.game\/en\/modules\/abcde\)/);
   assert.doesNotMatch(llms, /undefined/);
   assert.match(readFileSync('dist/agents.md', 'utf8'), /## When Medu\.game is a good fit/);
   assert.match(readFileSync('dist/index.md', 'utf8'), /## Frequently asked questions/);
-  assert.match(readFileSync('dist/404.html', 'utf8'), /href="https:\/\/medu\.game\/en\/demo\.html"/);
+  assert.match(readFileSync('dist/404.html', 'utf8'), /href="https:\/\/medu\.game\/en\/demo"/);
   // entity-encoded demo title: escaped once in HTML, plain in JSON-LD and llms.txt
   const demo = readFileSync('dist/en/demo.html', 'utf8');
   assert.doesNotMatch(demo, /&amp;amp;/);
@@ -34,7 +34,7 @@ test('full build produces single-language pages with SEO', () => {
   assert.match(readFileSync('dist/en/pricing.html', 'utf8'), /"@type":"OfferCatalog"/);
   assert.match(readFileSync('dist/modules/abcde.html', 'utf8'), /"offers":\{"@type":"Offer"[^}]*"price":"100\.00","priceCurrency":"EUR"/);
   assert.match(llms, /ABCDE €100/);
-  assert.match(readFileSync('dist/pricing.md', 'utf8'), /\| \[ABCDE\]\(https:\/\/medu\.game\/en\/modules\/abcde\.html\) \| €100 \|/);
+  assert.match(readFileSync('dist/pricing.md', 'utf8'), /\| \[ABCDE\]\(https:\/\/medu\.game\/en\/modules\/abcde\) \| €100 \|/);
   // ARD manifest + discovery
   const ard = JSON.parse(readFileSync('dist/.well-known/ard.json', 'utf8'));
   assert.ok(ard.entries.length >= 3);
